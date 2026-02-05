@@ -16,8 +16,8 @@
   --text-color: #7e7e7e;
   --Section-color: #edf1f0;
 
-  --plus-Jakarta-font: 'Plus Jakarta Sans', sans-serif;
-  --Poppins: "poppins";
+  --plus-Jakarta-font: "Plus Jakarta Sans", sans-serif;
+  --Poppins: "Poppins";
 
   --transition-regular: 0.3s ease-in-out;
   --transition-fast: 0.2s ease-in-out;
@@ -56,25 +56,28 @@
   margin-top: 50px;
 }
 
-/* Hero slider common style */
+/* 🎯 FIXED BANNER SIZE — SAME FOR ALL SLIDES */
 .hero-wrap,
 .hero-wrap2,
 .hero-wrap3,
 .hero-wrap4,
 .hero-wrap5 {
-  height: 90vh;
+  width: 100%;
+  height: 90vh; /* Same height */
+  aspect-ratio: 16 / 9; /* Same visual frame */
   background-position: center center;
-  background-repeat: no-repeat;
   background-size: cover;
+  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: Anim-zoomout var(--transition-regular) forwards linear;
   position: relative;
   text-align: center;
+  animation: Anim-zoomout var(--transition-regular) forwards linear;
+  overflow: hidden;
 }
 
-/* Overlay for text readability */
+/* Overlay */
 .hero-wrap::before,
 .hero-wrap2::before,
 .hero-wrap3::before,
@@ -135,26 +138,41 @@
   color: var(--white-color);
   transform: scale(1.05);
 }
+.hero-wrap,
+.hero-wrap2,
+.hero-wrap3,
+.hero-wrap4,
+.hero-wrap5 {
+  width: 100%;
+  height: 80vh; /* Full banner height */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
 
 /* Background images */
 .hero-wrap {
-  background-image: url("assets/banner.jpg");
+  background-image: url("assets/Banner-1.jpg");
 }
 
 .hero-wrap2 {
-  background-image: url("assets/banner2.jpg");
+  background-image: url("assets/Banner-2.png");
 }
 
 .hero-wrap3 {
-  background-image: url("assets/banner3.jpg");
+  background-image: url("assets/Banner-3.png");
 }
 
 .hero-wrap4 {
-  background-image: url("assets/banner4.jpg");
+  background-image: url("assets/Banner-4.png");
 }
 
 .hero-wrap5 {
-  background-image: url("assets/banner5.jpg");
+  background-image: url("assets/Banner-5.png");
 }
 
 /* Animation */
@@ -214,13 +232,11 @@
   }
 }
 
-
 /* Product Section CSS */
-.section-title P{
+.section-title p {
   font-size: 1.4rem;
   font-weight: 500 !important;
   color: var(--text-color) !important;
-  
 }
 
 /* Navbar link default color */
@@ -229,13 +245,12 @@
   transition: color 0.3s ease;
 }
 
-/* Hover color — change #28a745 to your website's green */
+/* Hover color */
 .navbar-nav .nav-link:hover {
-  color: #28a745 !important; /* 💚 website green hover */
-}
-
-/* Optional: Make the active page stay green */
-.navbar-nav .nav-link.active {
   color: #28a745 !important;
 }
 
+/* Active link */
+.navbar-nav .nav-link.active {
+  color: #28a745 !important;
+}

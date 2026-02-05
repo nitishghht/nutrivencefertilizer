@@ -1,106 +1,88 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
+
+// Swiper Imports
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-fade";
-import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const Index = () => {
+const ProductsPage = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  // ✅ Add hero background style
-  const heroStyle = {
-    background:
-      "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x600') center/cover no-repeat",
-    backgroundAttachment: "fixed",
+  // All Product Ranges Added (A–F)
+  const products = [
+    { id: 1, name: "VencePrime 19:19:19", category: "NPK Range", description: "Balanced nutrient formula for all crops.", features: ["Premium NPK Blend", "Fast Solubility", "Macro Nutrient Support"] },
+    { id: 2, name: "VencePrime 20:20:20", category: "NPK Range", description: "Uniform nutrient supply for plant growth.", features: ["High Purity", "Equal NPK Ratio", "Crop Booster"] },
+    { id: 3, name: "VencePrime 13:40:13", category: "NPK Range", description: "Ideal for boosting root and flower development.", features: ["High Phosphorus", "Early Growth Support"] },
+
+    { id: 4, name: "VenceSol 00:52:34", category: "Water Soluble Fertilizer", description: "Helps in fruit and flower formation.", features: ["Chloride Free", "Fast Absorption"] },
+    { id: 5, name: "VenceSol 12:61:00", category: "Water Soluble Fertilizer", description: "Boosts flowering and early plant energy.", features: ["High P Content", "Fully Water Soluble"] },
+    { id: 6, name: "VenceSol Calcium Nitrate", category: "Water Soluble Fertilizer", description: "Improves fruit quality and reduces blossom drop.", features: ["High Calcium", "Low Salt Index"] },
+
+    { id: 7, name: "VenceFlow BioGrow", category: "Liquid Fertilizer", description: "Organic liquid formula for overall growth.", features: ["Organic Origin", "Root Enhancer"] },
+    { id: 8, name: "VenceFlow Humic+", category: "Liquid Fertilizer", description: "Enhances soil health and nutrient uptake.", features: ["Humic Acid", "Improves Soil Structure"] },
+    { id: 9, name: "VenceFlow AminoBoost", category: "Liquid Fertilizer", description: "Amino-rich formula for stress resistance.", features: ["Amino Acids", "Stress Relief"] },
+
+    { id: 10, name: "VenceMicro Zn 12%", category: "Micronutrient Fertilizer", description: "Corrects zinc deficiency in crops.", features: ["High Zinc", "Fast Action"] },
+    { id: 11, name: "VenceMicro Fe 13%", category: "Micronutrient Fertilizer", description: "Prevents chlorosis and boosts greenness.", features: ["Chelated Iron", "Improves Chlorophyll"] },
+    { id: 12, name: "VenceMicro MultiMix", category: "Micronutrient Fertilizer", description: "Multi-nutrient support for crop development.", features: ["Zn + Fe + Mn + B Mix"] },
+
+    { id: 13, name: "VenceBio Humic Granules", category: "Organic & Bio Fertilizer", description: "Improves soil fertility naturally.", features: ["Humic Rich", "Eco-Friendly"] },
+    { id: 14, name: "VenceBio Seaweed Liquid", category: "Organic & Bio Fertilizer", description: "Promotes natural plant growth hormones.", features: ["Seaweed Extract", "Organic Booster"] },
+
+    { id: 15, name: "VenceXcel Polysulphate", category: "Specialty Fertilizer", description: "High-performance multi-nutrient product.", features: ["K + Mg + Ca + S", "Slow Release"] },
+    { id: 16, name: "VenceXcel Booster Mix", category: "Specialty Fertilizer", description: "Premium crop growth enhancer.", features: ["High Performance", "Advanced Formula"] },
+    { id: 17, name: "VenceXcel Yield+", category: "Specialty Fertilizer", description: "Maximizes yield with optimized nutrient supply.", features: ["Premium Blend", "Yield Improvement"] },
+  ];
+
+  // Unique categories
+  const uniqueCategories = useMemo(() => {
+    const base = ["All"];
+    const categories = [...new Set(products.map((p) => p.category))];
+    return [...base, ...categories];
+  }, []);
+
+  // Filter
+  const filteredProducts = useMemo(() => {
+    return selectedCategory === "All"
+      ? products
+      : products.filter((p) => p.category === selectedCategory);
+  }, [selectedCategory]);
+
+  // Card Styling
+  const cardStyle = {
+    minHeight: "260px",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "flex-start",
+    alignItems: "center",
+    textAlign: "center",
+    padding: "15px",
+    borderRadius: "10px",
+    border: "1px solid #ddd",
+    background: "#fff",
   };
-
-  // Product data
-  const productsData = [
-    {
-      id: 1,
-      name: "NPK Fertilizer 19:19:19",
-      category: "NPK Fertilizers",
-      description: "Balanced nutrient formula for optimal plant growth",
-      image:
-        "https://via.placeholder.com/300x300/2d8a47/ffffff?text=NPK+19:19:19",
-      features: ["Water Soluble", "Fast Acting", "All Crops"],
-    },
-    {
-      id: 2,
-      name: "Calcium Nitrate",
-      category: "Specialty Fertilizers",
-      description: "Provides calcium and nitrogen for strong cell walls",
-      image:
-        "https://via.placeholder.com/300x300/1f6332/ffffff?text=Calcium+Nitrate",
-      features: ["Cell Strength", "Disease Resistant", "Quality Fruit"],
-    },
-    {
-      id: 3,
-      name: "Micronutrient Mix",
-      category: "Micronutrients",
-      description: "Complete blend of essential trace elements",
-      image: "https://via.placeholder.com/300x300/3fa055/ffffff?text=Micro+Mix",
-      features: ["Chelated Form", "Complete Nutrition", "Easy Absorption"],
-    },
-    {
-      id: 4,
-      name: "Organic Bio Fertilizer",
-      category: "Organic Solutions",
-      description: "100% organic, eco-friendly plant nutrition",
-      image:
-        "https://via.placeholder.com/300x300/2d8a47/ffffff?text=Bio+Organic",
-      features: ["100% Organic", "Eco-Friendly", "Soil Health"],
-    },
-  ];
-
-  const categories = [
-    "All",
-    "NPK Fertilizers",
-    "Specialty Fertilizers",
-    "Micronutrients",
-    "Organic Solutions",
-  ];
-
-  const filteredProducts =
-    selectedCategory === "All"
-      ? productsData
-      : productsData.filter((p) => p.category === selectedCategory);
 
   return (
     <>
-      {/* Hero Section */}
+      {/* HERO SECTION */}
       <div className="hero">
         <Swiper
           slidesPerView={1}
-          spaceBetween={0}
-          modules={[Autoplay, EffectFade]}
           effect="fade"
           loop={true}
-          autoplay={{ delay: 3000, disableOnInteraction: false }}
+          autoplay={{ delay: 3000 }}
+          modules={[Autoplay, EffectFade]}
         >
           <SwiperSlide>
             <div className="hero-wrap">
               <div className="hero-content text-center">
                 <h5>Products of Interest</h5>
                 <h1>Impactful & Clear</h1>
-                <p>
-                  Empowering Farmers with Innovative, Sustainable, and
-                  High-Quality Plant Nutrition.
-                </p>
-                <Link
-                  to="/contact"
-                  className="btn hero-btn mt-3"
-                  style={{
-                    backgroundColor: "#28a745",
-                    border: "none",
-                    color: "#fff",
-                    textDecoration: "none",
-                  }}
-                >
-                  Contact Now
-                </Link>
+                <p>Empowering Farmers with Sustainable Plant Nutrition.</p>
+                <Link to="/contact" className="btn btn-success mt-3">Contact Now</Link>
               </div>
             </div>
           </SwiperSlide>
@@ -110,139 +92,124 @@ const Index = () => {
               <div className="hero-content text-center">
                 <h5>Empowering Farmers</h5>
                 <h1>Modern Plant Nutrition Solutions</h1>
-                <p>
-                  Through innovation and global expertise, Nutrivence enables
-                  farmers to achieve higher yields and sustainable success in
-                  every harvest.
-                </p>
-                <Link
-                  to="/contact"
-                  className="btn hero-btn mt-3"
-                  style={{
-                    backgroundColor: "#28a745",
-                    border: "none",
-                    color: "#fff",
-                    textDecoration: "none",
-                  }}
-                >
-                  Contact Now
-                </Link>
+                <p>Innovation that boosts farmer productivity.</p>
+                <Link to="/about" className="btn btn-success mt-3">About Us</Link>
               </div>
             </div>
           </SwiperSlide>
         </Swiper>
       </div>
 
-      {/* About Hero Section */}
-<div
+      {/* WHO WE ARE SECTION */}
+      <div
   className="about-hero text-white text-center d-flex align-items-center justify-content-center"
   style={{
     minHeight: "70vh",
     background: "linear-gradient(135deg, #1b5e20 0%, #43a047 100%)",
     padding: "60px 20px",
     position: "relative",
-    overflow: "hidden",
   }}
 >
-  {/* Animated overlay for subtle effect */}
-  <div
-    className="overlay"
-    style={{
-      position: "absolute",
-      top: 0,
-      left: 0,
-      width: "100%",
-      height: "100%",
-      background:
-        "radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%)",
-      animation: "pulse 6s ease-in-out infinite",
-    }}
-  ></div>
-
-  <div
-    className="container position-relative"
-    style={{
-      zIndex: 2,
-      animation: "fadeInUp 1.5s ease-in-out",
-    }}
-  >
+  <div className="container position-relative" style={{ zIndex: 2 }}>
+    {/* Heading */}
     <h5
       className="text-uppercase mb-3"
-      style={{ letterSpacing: "3px", fontSize: "15px", opacity: 0.9 }}
+      style={{ letterSpacing: "3px", fontSize: "42px" }}
     >
       Who We Are
     </h5>
-    <h1
-      className="display-5 fw-bold mb-4"
-      style={{
-        lineHeight: "1.3",
-        textShadow: "2px 2px 6px rgba(0,0,0,0.3)",
-      }}
-    >
-      Nurturing Growth, Empowering Farmers,  
-      <br /> Sustaining the Future.
+
+    <h1 className="display-5 fw-bold mb-4">
+      Nurturing Growth, Empowering Farmers,
+      <br />
+      Sustaining the Future.
     </h1>
+
     <p
-      className="lead mx-auto"
-      style={{
-        maxWidth: "750px",
-        fontSize: "18px",
-        lineHeight: "1.8",
-        opacity: 0.95,
-      }}
+      className="lead mx-auto mb-4"
+      style={{ maxWidth: "750px", opacity: 0.95 }}
     >
-      At <strong>Nutrivence Fertilizer Pvt. Ltd.</strong>, we combine
-      innovation and sustainability to deliver nutrient-rich fertilizers that
-      boost soil health, increase yields, and support eco-friendly farming.
-      Our mission is to make agriculture more efficient, resilient, and
-      sustainable — one crop at a time.
+      At <strong>Nutrivence Fertilizer Pvt. Ltd.</strong>, we combine innovation
+      and sustainability to deliver nutrient-rich fertilizers that enhance soil
+      health, improve crop quality, and increase agricultural yields.
     </p>
 
-    <Link
-      to="/products"
-      className="btn btn-light mt-4 px-4 py-2 fw-semibold"
-      style={{
-        color: "#2e7d32",
-        borderRadius: "30px",
-        transition: "all 0.3s ease",
-      }}
-      onMouseOver={(e) => (e.target.style.backgroundColor = "#c8e6c9")}
-      onMouseOut={(e) => (e.target.style.backgroundColor = "#fff")}
-    >
-      Explore Our Products
-    </Link>
+    {/* Value Highlights */}
+    <div className="row justify-content-center text-center mb-4">
+      <div className="col-12 col-md-4 mb-3">
+        <h6 className="fw-bold">🌱 Sustainable Solutions</h6>
+        <p className="small mb-0">
+          Eco-friendly formulations for long-term soil fertility.
+        </p>
+      </div>
+      <div className="col-12 col-md-4 mb-3">
+        <h6 className="fw-bold">🚜 Farmer-Centric Approach</h6>
+        <p className="small mb-0">
+          Designed to maximize yield and crop performance.
+        </p>
+      </div>
+      <div className="col-12 col-md-4 mb-3">
+        <h6 className="fw-bold">🔬 Research Driven</h6>
+        <p className="small mb-0">
+          Backed by innovation, testing, and quality assurance.
+        </p>
+      </div>
+    </div>
+
+    {/* CTA Buttons */}
+      <Link
+        to="/about"
+        className="btn btn-outline-light px-4 py-2 fw-semibold"
+      >
+        Learn More About Us
+      </Link>
+    </div>
   </div>
 
-  {/* Keyframe Animations */}
-  <style>
-    {`
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(40px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
+      {/* PRODUCT LIST */}
+      <div className="container py-5">
+        <div className="text-center mb-4">
+          <h3 className="fw-bold">Our Product Ranges</h3>
+        </div>
 
-      @keyframes pulse {
-        0%, 100% {
-          opacity: 0.6;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 1;
-          transform: scale(1.05);
-        }
-      }
-    `}
-  </style>
+        {/* Category Buttons */}
+       {/* Category Buttons */}
+<div className="text-center mb-4 d-flex flex-wrap justify-content-center">
+  {uniqueCategories.map((cat) => (
+    <button
+      key={cat}
+      className={`btn mx-2 mb-3 ${
+        selectedCategory === cat ? "btn-primary" : "btn-outline-primary"
+      }`}
+      onClick={() => setSelectedCategory(cat)}
+    >
+      {cat}
+    </button>
+  ))}
 </div>
 
+
+        {/* Product Cards */}
+        <div className="row g-4">
+          {filteredProducts.map((product) => (
+            <div key={product.id} className="col-lg-3 col-md-4 col-sm-6">
+              <div style={cardStyle}>
+                <h5 className="fw-bold">{product.name}</h5>
+                <small className="text-muted">{product.category}</small>
+                <p>{product.description}</p>
+
+                <ul style={{ textAlign: "left" }}>
+                  {product.features.map((f, i) => (
+                    <li key={i}>{f}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </>
   );
 };
 
-export default Index;
+export default ProductsPage;

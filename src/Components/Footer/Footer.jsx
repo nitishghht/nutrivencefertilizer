@@ -46,10 +46,8 @@ const Footer = () => {
             <ul className="list-unstyled d-flex flex-column align-items-center gap-2">
               {[
                 { name: "Home", path: "/" },
-                { name: "Why Us", path: "/why-us" },
-                { name: "Products", path: "/products" },
-                { name: "Reviews", path: "/results" },
                 { name: "Contact", path: "/contact" },
+                { name: "About", path: "/about" },
               ].map((link, index) => (
                 <li key={index}>
                   <Link
@@ -68,13 +66,13 @@ const Footer = () => {
             <h5 className="fw-semibold mb-3 text-uppercase">Contact Us</h5>
             <p className="mb-2 text-white-50">
               <FaMapMarkerAlt className="me-2 text-success" />
-              Mumbai, Maharashtra, India
+              Pune, Maharashtra, India
             </p>
             <p className="mb-2 text-white-50">
-              <FaEnvelope className="me-2 text-success" /> info@nutrivence.com
+              <FaEnvelope className="me-2 text-success" /> Nutrivencefertilizer@gmail.com
             </p>
             <p className="text-white-50">
-              <FaPhoneAlt className="me-2 text-success" /> +91 98765 43210
+              <FaPhoneAlt className="me-2 text-success" /> +91 8788508168 | +91 9899011460
             </p>
 
             <form className="mt-3">

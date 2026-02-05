@@ -171,20 +171,6 @@ const About = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-5 text-white" style={statsStyle}>
-        <div className="container">
-          <div className="row text-center">
-            {stats.map((stat, index) => (
-              <div key={index} className="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                <h3 className="display-4 fw-bold">{stat.number}</h3>
-                <p className="mb-0">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Team Section */}
       <section className="py-5 bg-light">
         <div className="container">
@@ -237,9 +223,9 @@ const About = () => {
             Join thousands of farmers who trust Nutrivence for their plant nutrition
             needs. Let's grow together towards a sustainable and prosperous future.
           </p>
-          <Link href={Contact} className="btn btn-lg" style={buttonStyle}>
-            Contact Us Today
-          </Link>
+          <Link to="/Contact" className="btn btn-lg" style={buttonStyle} >
+                      Contact Us Today
+                    </Link>
         </div>
       </section>
 
@@ -353,17 +339,10 @@ const values = [
   },
 ];
 
-const stats = [
-  { number: "15+", label: "Years of Experience" },
-  { number: "50,000+", label: "Happy Farmers" },
-  { number: "100+", label: "Product Range" },
-  { number: "25+", label: "States Covered" },
-];
 
 const team = [
-  { name: "Rajesh Kumar", position: "Chief Executive Officer" },
-  { name: "Dr. Priya Sharma", position: "Head of Research & Development" },
-  { name: "Amit Patel", position: "Director of Operations" },
+  { name: "Miss.Aishwarya ", position: "Director" },
+  { name: "Miss.Ruchila ", position: "Director" }
 ];
 
 export default About;

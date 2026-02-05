@@ -1,13 +1,12 @@
 import React from "react";
-
+import heroBg from "../../assets/heroBg.png";
 const Results = () => {
   const reviews = [
     {
       id: 1,
       name: "Rajesh Sharma",
       location: "Pune, Maharashtra",
-      image:
-        "https://randomuser.me/api/portraits/men/45.jpg",
+      image: "https://randomuser.me/api/portraits/men/45.jpg",
       text: "After using Nutrivence NPK 19:19:19, my tomato yield increased by 40%. The plants are healthier and greener than ever!",
       rating: 5,
     },
@@ -15,8 +14,7 @@ const Results = () => {
       id: 2,
       name: "Priya Patel",
       location: "Surat, Gujarat",
-      image:
-        "https://randomuser.me/api/portraits/women/47.jpg",
+      image: "https://randomuser.me/api/portraits/women/47.jpg",
       text: "The Calcium Nitrate worked wonders on my flowers. Strong stems and vibrant colors. Highly recommended!",
       rating: 4,
     },
@@ -24,8 +22,7 @@ const Results = () => {
       id: 3,
       name: "Arun Kumar",
       location: "Nashik, Maharashtra",
-      image:
-        "https://randomuser.me/api/portraits/men/51.jpg",
+      image: "https://randomuser.me/api/portraits/men/51.jpg",
       text: "I’ve been using their micronutrient mix for two seasons. My crops are more uniform, and soil health has improved significantly.",
       rating: 5,
     },
@@ -33,8 +30,7 @@ const Results = () => {
       id: 4,
       name: "Sunita Devi",
       location: "Indore, Madhya Pradesh",
-      image:
-        "https://randomuser.me/api/portraits/women/49.jpg",
+      image: "https://randomuser.me/api/portraits/women/49.jpg",
       text: "Their organic bio-fertilizer is fantastic. It boosted soil fertility and made my vegetables more vibrant and healthy!",
       rating: 5,
     },
@@ -46,8 +42,7 @@ const Results = () => {
       <div
         className="hero hero-wrap d-flex align-items-center justify-content-center text-center"
         style={{
-          background:
-            "linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1518183214770-9cffbec72538?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat",
+          background: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url(${heroBg}) center/cover no-repeat`,
           height: "65vh",
           color: "white",
         }}
@@ -101,7 +96,10 @@ const Results = () => {
                     {/* Star Rating */}
                     <div className="mb-3">
                       {Array.from({ length: review.rating }).map((_, i) => (
-                        <span key={i} style={{ color: "#f7b500", fontSize: "1.2rem" }}>
+                        <span
+                          key={i}
+                          style={{ color: "#f7b500", fontSize: "1.2rem" }}
+                        >
                           ★
                         </span>
                       ))}
@@ -131,7 +129,7 @@ const Results = () => {
             farmers across India.
           </p>
           <a
-            href="/shop"
+            href="/Products"
             className="btn px-5 py-3 fw-semibold"
             style={{
               backgroundColor: "#2d8a47",
