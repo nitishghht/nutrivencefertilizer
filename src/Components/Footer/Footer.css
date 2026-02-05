@@ -1,0 +1,71 @@
+/* === Base Footer Styles === */
+.footer-link {
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #8bc34a !important;
+}
+
+.social-icon {
+  color: white;
+  background-color: #28a745;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.social-icon:hover {
+  background-color: #1b5e20;
+  transform: scale(1.1);
+}
+
+.footer-input {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.footer-btn {
+  background-color: #8bc34a;
+  color: #1b3c1a;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.footer-btn:hover {
+  background-color: #aed581;
+  color: #0b2e13;
+}
+
+/* === Responsive for 414x896 (iPhone XR etc.) === */
+@media (max-width: 414px) {
+  .footer .row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important; /* Two vertical columns */
+    gap: 1.5rem !important;
+    text-align: center !important;
+  }
+
+  .footer .footer-col {
+    padding: 0.5rem !important;
+  }
+
+  .footer form input,
+  .footer form button {
+    font-size: 0.85rem !important;
+  }
+
+  .footer .social-icon {
+    width: 35px !important;
+    height: 35px !important;
+  }
+
+  .footer h4,
+  .footer h5 {
+    font-size: 1rem !important;
+  }
+}

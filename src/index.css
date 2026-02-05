@@ -1,0 +1,241 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-family: "Urbanist", sans-serif;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --prim-color: #4e7661;
+  --black-color: #000000;
+  --white-color: #ffffff;
+  --text-color: #7e7e7e;
+  --Section-color: #edf1f0;
+
+  --plus-Jakarta-font: 'Plus Jakarta Sans', sans-serif;
+  --Poppins: "poppins";
+
+  --transition-regular: 0.3s ease-in-out;
+  --transition-fast: 0.2s ease-in-out;
+  --transition-slow: 0.6s ease-in-out;
+}
+
+/* Navbar section */
+.navbar-brand {
+  margin-left: auto;
+}
+
+.nav-icons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .nav-wrapper {
+    justify-content: space-between;
+  }
+
+  .navbar-brand {
+    margin-left: 0;
+  }
+
+  .nav-icons {
+    margin-left: auto;
+  }
+}
+
+/* Hero section */
+.hero {
+  margin-top: 50px;
+}
+
+/* Hero slider common style */
+.hero-wrap,
+.hero-wrap2,
+.hero-wrap3,
+.hero-wrap4,
+.hero-wrap5 {
+  height: 90vh;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: Anim-zoomout var(--transition-regular) forwards linear;
+  position: relative;
+  text-align: center;
+}
+
+/* Overlay for text readability */
+.hero-wrap::before,
+.hero-wrap2::before,
+.hero-wrap3::before,
+.hero-wrap4::before,
+.hero-wrap5::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+/* Hero content */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: var(--white-color);
+  padding: 0 15px;
+}
+
+.hero-content h5 {
+  font-weight: 500;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero-content h1 {
+  font-weight: 700;
+  font-size: 3rem;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.hero-content p {
+  color: var(--white-color);
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto 20px auto;
+  line-height: 1.6;
+}
+
+/* Hero button */
+.hero-btn {
+  background-color: var(--prim-color);
+  color: var(--white-color);
+  padding: 10px 25px;
+  border-radius: 5px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-regular), transform 0.3s ease;
+}
+
+.hero-btn:hover {
+  background-color: var(--black-color);
+  color: var(--white-color);
+  transform: scale(1.05);
+}
+
+/* Background images */
+.hero-wrap {
+  background-image: url("assets/banner.jpg");
+}
+
+.hero-wrap2 {
+  background-image: url("assets/banner2.jpg");
+}
+
+.hero-wrap3 {
+  background-image: url("assets/banner3.jpg");
+}
+
+.hero-wrap4 {
+  background-image: url("assets/banner4.jpg");
+}
+
+.hero-wrap5 {
+  background-image: url("assets/banner5.jpg");
+}
+
+/* Animation */
+@keyframes Anim-zoomout {
+  0% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 992px) {
+  .hero-wrap,
+  .hero-wrap2,
+  .hero-wrap3,
+  .hero-wrap4,
+  .hero-wrap5 {
+    height: 70vh;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-wrap,
+  .hero-wrap2,
+  .hero-wrap3,
+  .hero-wrap4,
+  .hero-wrap5 {
+    height: 60vh;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content h5 {
+    font-size: 1rem;
+  }
+
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+
+  .hero-btn {
+    padding: 8px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+
+/* Product Section CSS */
+.section-title P{
+  font-size: 1.4rem;
+  font-weight: 500 !important;
+  color: var(--text-color) !important;
+  
+}
+
+/* Navbar link default color */
+.navbar-nav .nav-link {
+  color: rgba(0, 0, 0, 0.8);
+  transition: color 0.3s ease;
+}
+
+/* Hover color — change #28a745 to your website's green */
+.navbar-nav .nav-link:hover {
+  color: #28a745 !important; /* 💚 website green hover */
+}
+
+/* Optional: Make the active page stay green */
+.navbar-nav .nav-link.active {
+  color: #28a745 !important;
+}
+
